@@ -1,6 +1,6 @@
 {
   "name": "promptworkshop",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Harden rough coding tasks into scoped, testable instructions before execution.",
   "author": {
     "name": "PromptWorkshop",
@@ -21,33 +21,33 @@
   "interface": {
     "displayName": "PromptWorkshop",
     "shortDescription": "Harden coding tasks",
-    "longDescription": "Harden rough coding tasks before implementation. PromptWorkshop adds explicit scope, constraints, failure handling, acceptance checks, and a review gate, with repo-aware workflows for larger changes. Manage the account suggestion threshold (Off, Complex, Average, or Basic) in Settings → External API. Compatible hosts may check it on ordinary coding tasks and ask before starting; host activation varies, and task text is not sent before yes.",
+    "longDescription": "PromptWorkshop turns a rough coding task into a scoped brief you can review before any code is written. Ask for it by name, answer a few optional questions, and get back instructions that state the scope, constraints, failure handling and acceptance checks.\n\nWhat it adds to a chat:\n- Saved runs you can follow, check again or cancel by run ID, with progress for each stage.\n- Saved builds and starred prompts from your PromptWorkshop account, so the same standards apply from one task to the next.\n- An estimate of a run before you start it.\n- Result Audit, which compares the result you report against the saved prompt for that run and returns a verdict, failure modes and, when needed, a revised prompt that you choose whether to adopt.\n\nFor developers and technical teams preparing work for a coding agent or a colleague.\n\nLimits: PromptWorkshop prepares and reviews instructions. It does not run your code, change your repository or verify test results. Result Audit evaluates only the text you give it. Task text, and any attachments or repository notes you choose to include, are sent to PromptWorkshop and the AI model providers it uses. A PromptWorkshop account with API access is required.",
     "developerName": "PromptWorkshop",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Read",
-      "Write",
-      "MCP"
+      "Write"
     ],
     "websiteURL": "https://www.promptworkshop.io",
     "supportURL": "https://www.promptworkshop.io/contact",
     "privacyPolicyURL": "https://www.promptworkshop.io/privacy",
     "termsOfServiceURL": "https://www.promptworkshop.io/terms",
     "defaultPrompt": [
-      "Harden this task before I start coding",
-      "Turn this rough request into an agent-ready brief",
-      "Audit this implementation task for missing constraints"
+      "Use PromptWorkshop to harden this coding task before we start",
+      "Estimate a PromptWorkshop run for this task without starting it",
+      "Show my PromptWorkshop saved builds"
     ],
     "brandColor": "#2563EB",
     "composerIcon": "./assets/promptworkshop.png",
-    "logo": "./assets/promptworkshop.png"
+    "composerIconDark": "./assets/promptworkshop-dark.png",
+    "logo": "./assets/promptworkshop.png",
+    "logoDark": "./assets/promptworkshop-dark.png"
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/promptworkshop/SKILL.md",
       "publication": {
-        "release_notes": "Initial public plugin for ChatGPT, Dots, and Codex. Harden coding tasks with a review step before execution."
+        "release_notes": "First public release. Harden a rough coding task into a brief you review before work starts, reuse saved builds and starred prompts, and audit a reported result against the saved prompt."
       }
     }
   }

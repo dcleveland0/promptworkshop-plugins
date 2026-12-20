@@ -1,0 +1,80 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "promptworkshop",
+  "title": "PromptWorkshop",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "icon": "promptworkshop.png",
+  "author": "dcleveland0",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "Personal API key from PromptWorkshop External API settings.",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "apiBaseUrl",
+      "title": "API Base URL",
+      "description": "Override only for self-hosted or staging environments.",
+      "type": "textfield",
+      "required": false,
+      "default": "https://www.promptworkshop.io"
+    }
+  ],
+  "commands": [
+    {
+      "name": "harden-task",
+      "title": "Harden Coding Task",
+      "description": "Turn a rough coding request into a scoped, testable brief.",
+      "mode": "view"
+    },
+    {
+      "name": "saved-builds",
+      "title": "Browse Saved Builds",
+      "description": "Inspect and copy PromptWorkshop saved build slugs.",
+      "mode": "view"
+    },
+    {
+      "name": "starred-prompts",
+      "title": "Starred Prompts",
+      "description": "Search and paste starred prompts from your account.",
+      "mode": "view"
+    }
+  ],
+  "tools": [
+    {
+      "name": "harden-task",
+      "title": "Harden Coding Task",
+      "description": "Start a PromptWorkshop optimization run for a coding task."
+    },
+    {
+      "name": "list-builds",
+      "title": "List Saved Builds",
+      "description": "List saved PromptWorkshop builds available in the account."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.93.0",
+    "@raycast/utils": "^1.19.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "20.17.19",
+    "@types/react": "18.3.18",
+    "eslint": "^9.20.0",
+    "prettier": "^3.5.0",
+    "typescript": "^5.7.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  }
+}

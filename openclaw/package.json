@@ -1,0 +1,29 @@
+{
+  "name": "openclaw-plugin-promptworkshop",
+  "version": "0.5.7",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://www.promptworkshop.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dcleveland0/promptworkshop-plugins.git"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.5.17"
+    }
+  }
+}

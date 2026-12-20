@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "pw": {
+      "serverUrl": "https://www.promptworkshop.io/api/mcp/v1"
+    }
+  }
+}

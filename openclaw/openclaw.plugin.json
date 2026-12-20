@@ -1,0 +1,34 @@
+{
+  "id": "promptworkshop",
+  "name": "PromptWorkshop",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "version": "0.5.7",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiBaseUrl": {
+        "type": "string",
+        "default": "https://www.promptworkshop.io",
+        "description": "Base URL for the PromptWorkshop API."
+      },
+      "apiKey": {
+        "type": "string",
+        "description": "PromptWorkshop API key. Prefer setting via environment or OpenClaw secrets."
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "promptworkshop_optimize_start",
+      "promptworkshop_optimize_wait",
+      "promptworkshop_optimize_estimate",
+      "promptworkshop_list_packages",
+      "promptworkshop_result_audit_start",
+      "promptworkshop_result_audit_wait"
+    ]
+  }
+}

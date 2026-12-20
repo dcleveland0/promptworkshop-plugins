@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "promptworkshop-marketplace": {
+      "url": "https://www.promptworkshop.io/api/mcp/v1"
+    }
+  }
+}

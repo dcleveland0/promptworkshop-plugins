@@ -1,0 +1,18 @@
+{
+  "name": "promptworkshop",
+  "displayName": "PromptWorkshop",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "version": "0.5.7",
+  "logo": "assets/promptworkshop.png",
+  "suggestedPrompts": [
+    "Use PromptWorkshop to harden this task before coding",
+    "Use PromptWorkshop to turn this idea into an agent-ready brief",
+    "Use PromptWorkshop to add acceptance checks to this task"
+  ],
+  "author": {
+    "name": "PromptWorkshop",
+    "url": "https://www.promptworkshop.io"
+  },
+  "homepage": "https://www.promptworkshop.io",
+  "repository": "https://github.com/dcleveland0/promptworkshop-plugins"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "promptworkshop-plugins",
+  "owner": {
+    "name": "PromptWorkshop",
+    "email": "info@promptworkshop.io"
+  },
+  "plugins": [
+    {
+      "name": "promptworkshop",
+      "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+      "source": "./cursor"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "promptworkshop-plugins",
+  "description": "PromptWorkshop plugins for Claude Code.",
+  "owner": {
+    "name": "PromptWorkshop",
+    "email": "info@promptworkshop.io"
+  },
+  "plugins": [
+    {
+      "name": "promptworkshop",
+      "source": "./claude-code",
+      "category": "development"
+    }
+  ]
+}

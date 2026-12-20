@@ -8,7 +8,7 @@ argument-hint: '[--profile <slug> | --build <slug>] [--repo] -- <task>'
 
 Read `../promptworkshop/SKILL.md` completely and follow its authentication, privacy, transport, progress, and failure rules.
 
-This is the host-managed `/workshop-loop`: the host runs the task, submits its exact downstream output to Result Audit, and may start up to five fresh optimization runs. The separate `promptworkshop_loop_status` MCP tool reads durable Loop state when given a Loop ID; this host-managed workflow does not create that ID.
+This is the host-managed `/workshop-loop`: the host runs the task, submits its exact downstream output to Result Audit, and may start up to five fresh optimization runs.
 
 ## Invocation and selectors
 

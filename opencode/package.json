@@ -1,0 +1,42 @@
+{
+  "name": "opencode-promptworkshop",
+  "version": "0.5.7",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": "./index.js",
+    "./server": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "opencode.jsonc",
+    "assets/promptworkshop.png",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "kilo",
+    "mcp",
+    "promptworkshop"
+  ],
+  "homepage": "https://www.promptworkshop.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dcleveland0/promptworkshop-plugins.git"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": {
+      "optional": true
+    }
+  }
+}

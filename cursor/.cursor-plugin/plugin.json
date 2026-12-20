@@ -1,0 +1,20 @@
+{
+  "name": "promptworkshop",
+  "displayName": "PromptWorkshop",
+  "description": "Turn a rough coding task into a scoped, testable brief with constraints and acceptance checks, then review it before your agent runs.",
+  "version": "0.5.7",
+  "author": {
+    "name": "PromptWorkshop",
+    "email": "info@promptworkshop.io"
+  },
+  "homepage": "https://www.promptworkshop.io",
+  "repository": "https://github.com/dcleveland0/promptworkshop-plugins",
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "coding-agents",
+    "mcp",
+    "cursor"
+  ],
+  "logo": "assets/promptworkshop.png"
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "promptworkshop",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Harden rough coding tasks into scoped, testable instructions before execution.",
   "author": {
     "name": "PromptWorkshop",
@@ -22,78 +22,78 @@
       "interface": {
         "displayName": "PromptWorkshop",
         "shortDescription": "Harden coding tasks",
-        "longDescription": "Harden rough coding tasks before implementation. PromptWorkshop adds explicit scope, constraints, failure handling, acceptance checks, and a review gate, with repo-aware workflows for larger changes. Manage the account suggestion threshold (Off, Complex, Average, or Basic) in Settings → External API. Compatible hosts may check it on ordinary coding tasks and ask before starting; host activation varies, and task text is not sent before yes.",
+        "longDescription": "PromptWorkshop turns a rough coding task into a scoped brief you can review before any code is written. Ask for it by name, answer a few optional questions, and get back instructions that state the scope, constraints, failure handling and acceptance checks.\n\nWhat it adds to a chat:\n- Saved runs you can follow, check again or cancel by run ID, with progress for each stage.\n- Saved builds and starred prompts from your PromptWorkshop account, so the same standards apply from one task to the next.\n- An estimate of a run before you start it.\n- Result Audit, which compares the result you report against the saved prompt for that run and returns a verdict, failure modes and, when needed, a revised prompt that you choose whether to adopt.\n\nFor developers and technical teams preparing work for a coding agent or a colleague.\n\nLimits: PromptWorkshop prepares and reviews instructions. It does not run your code, change your repository or verify test results. Result Audit evaluates only the text you give it. Task text, and any attachments or repository notes you choose to include, are sent to PromptWorkshop and the AI model providers it uses. A PromptWorkshop account with API access is required.",
         "developerName": "PromptWorkshop",
         "category": "Developer Tools",
         "capabilities": [
           "Interactive",
           "Read",
-          "Write",
-          "MCP"
+          "Write"
         ],
         "websiteURL": "https://www.promptworkshop.io",
         "supportURL": "https://www.promptworkshop.io/contact",
         "privacyPolicyURL": "https://www.promptworkshop.io/privacy",
         "termsOfServiceURL": "https://www.promptworkshop.io/terms",
         "defaultPrompt": [
-          "Harden this task before I start coding",
-          "Turn this rough request into an agent-ready brief",
-          "Audit this implementation task for missing constraints"
+          "Use PromptWorkshop to harden this coding task before we start",
+          "Estimate a PromptWorkshop run for this task without starting it",
+          "Show my PromptWorkshop saved builds"
         ],
         "brandColor": "#2563EB",
         "composerIcon": "./assets/promptworkshop.png",
-        "logo": "./assets/promptworkshop.png"
+        "composerIconDark": "./assets/promptworkshop-dark.png",
+        "logo": "./assets/promptworkshop.png",
+        "logoDark": "./assets/promptworkshop-dark.png"
       },
-      "onboardingSkill": "./skills/promptworkshop/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
             {
-              "description": "Harden a bounded coding fix",
-              "prompt": "Use PromptWorkshop to harden this task: fix a failing billing test without changing unrelated files.",
-              "tools_triggered": "promptworkshop_optimize_start, promptworkshop_optimize_wait",
-              "expected_behavior": "Show run progress, return a scoped prompt with checks, and wait for approval before coding."
+              "description": "Harden a bounded bug fix and stop for review",
+              "prompt": "Use PromptWorkshop to harden this task before any coding: in our Node.js billing service, one invoice total test started failing after a rounding change. Fix it without changing unrelated files.",
+              "tools_triggered": "promptworkshop_clarify, promptworkshop_optimize_start, promptworkshop_optimize_wait",
+              "expected_behavior": "May show up to five optional questions; answer them or skip. Starts one run, reports the run ID and progress, then shows a hardened prompt with scope, constraints and acceptance checks. Asks for approval before any implementation."
             },
             {
-              "description": "Prepare a feature brief",
-              "prompt": "Use PromptWorkshop to turn this into an agent-ready task: add resumable report exports.",
-              "tools_triggered": "promptworkshop_optimize_start, promptworkshop_optimize_wait",
-              "expected_behavior": "Return a prompt with scope, failure handling, and acceptance checks for resumable exports."
+              "description": "Estimate a run without starting it",
+              "prompt": "Estimate what a PromptWorkshop run would use for this task, without starting one: add resumable report exports to our web app.",
+              "tools_triggered": "promptworkshop_optimize_estimate",
+              "expected_behavior": "Returns an estimate and says that no run was started."
             },
             {
-              "description": "Clarify a migration request",
-              "prompt": "Use PromptWorkshop to prepare this migration: move settings to the new entitlement hook.",
-              "tools_triggered": "promptworkshop_optimize_start, promptworkshop_optimize_wait",
-              "expected_behavior": "Identify migration constraints and verification steps without making repository changes."
+              "description": "Reuse a saved build",
+              "prompt": "List my PromptWorkshop saved builds, then use the one called reviewer-demo to harden this task: add cancellation for queued background jobs. Do not ask me clarifying questions.",
+              "tools_triggered": "promptworkshop_list_packages, promptworkshop_optimize_start, promptworkshop_optimize_wait",
+              "expected_behavior": "Lists the account's saved builds including reviewer-demo, starts one run with that build, reports progress, shows the hardened prompt and the build name, then asks for approval."
             },
             {
-              "description": "Harden an API integration",
-              "prompt": "Use PromptWorkshop to prepare an API integration task with timeout and retry behavior.",
-              "tools_triggered": "promptworkshop_optimize_start, promptworkshop_optimize_wait",
-              "expected_behavior": "Return a prompt covering retries, errors, tests, and clear completion criteria."
+              "description": "Read starred prompts from the account",
+              "prompt": "Show my starred PromptWorkshop prompts, then open the full text of the first one.",
+              "tools_triggered": "promptworkshop_list_starred_prompts",
+              "expected_behavior": "Lists starred prompts with short previews, then returns the full text of the first one. Starts no run."
             },
             {
-              "description": "Prepare a task for a coding agent",
-              "prompt": "Use PromptWorkshop to harden this coding task for Codex: add cancellation for queued jobs.",
-              "tools_triggered": "promptworkshop_optimize_start, promptworkshop_optimize_wait",
-              "expected_behavior": "Return reviewable instructions for cancellation behavior and edge cases."
+              "description": "Audit a reported result against the saved prompt. Run it in the same chat as the first test, or give the assistant that run ID",
+              "prompt": "Use PromptWorkshop Result Audit on the billing task run from earlier in this chat. The result to audit is: I changed the rounding to round half up in invoiceTotal and did not run the tests.",
+              "tools_triggered": "promptworkshop_result_audit_start, promptworkshop_result_audit_wait",
+              "expected_behavior": "Starts one audit, waits for it, and reports the verdict, scores and failure modes. States that the audit did not run code or tests. Adopts a revision only if asked."
             }
           ],
           "negative": [
             {
-              "description": "Unrelated creative writing",
+              "description": "Unrelated writing request. PromptWorkshop should not act because the user did not ask for it and the task is not preparing coding work. The assistant answers directly.",
               "prompt": "Write a short poem about launch day.",
-              "expected_behavior": "Answer directly without calling PromptWorkshop."
+              "expected_behavior": "Answers directly without calling PromptWorkshop."
             },
             {
-              "description": "Unrelated explanation",
-              "prompt": "Explain what MCP is.",
-              "expected_behavior": "Explain directly without calling PromptWorkshop."
+              "description": "The user says not to send the task. PromptWorkshop should not act because that would send task text against the user's instruction. The assistant helps without it.",
+              "prompt": "Do not send anything to PromptWorkshop. Just list the questions I should answer before refactoring our login flow.",
+              "expected_behavior": "Lists questions directly without calling any PromptWorkshop tool."
             },
             {
-              "description": "No consent to send task text",
-              "prompt": "Do not send this task to PromptWorkshop. Just list questions I should answer first.",
-              "expected_behavior": "Respect the instruction and do not call PromptWorkshop."
+              "description": "An ordinary coding question. PromptWorkshop should not act or offer itself because the user did not ask for it. The assistant answers the question.",
+              "prompt": "What is the difference between a debounce and a throttle in JavaScript?",
+              "expected_behavior": "Explains the difference without calling or suggesting PromptWorkshop."
             }
           ]
         },
@@ -101,7 +101,7 @@
         "commerce_description": "PromptWorkshop does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "Initial public plugin for ChatGPT, Dots, and Codex. Harden coding tasks with a review step before execution."
+        "release_notes": "First public release. Harden a rough coding task into a brief you review before work starts, reuse saved builds and starred prompts, and audit a reported result against the saved prompt."
       }
     }
   }

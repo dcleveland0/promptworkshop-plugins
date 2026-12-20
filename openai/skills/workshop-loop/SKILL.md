@@ -7,7 +7,7 @@ description: Execute an explicitly requested PromptWorkshop task and audit the e
 
 Read `../promptworkshop/SKILL.md` completely and follow its authentication, privacy, transport, progress, and failure rules.
 
-This is the host-managed `/workshop-loop`: the host runs the task, submits its exact downstream output to Result Audit, and may start up to five fresh optimization runs. The separate `promptworkshop_loop_status` MCP tool reads durable Loop state when given a Loop ID; this host-managed workflow does not create that ID.
+This is the host-managed `/workshop-loop`: the host runs the task, submits its exact downstream output to Result Audit, and may start up to five fresh optimization runs.
 
 The explicit `$workshop-loop` invocation authorizes `auto_execute` and idempotent adoption of in-scope revisions for this bounded run. Preserve task text after removing only the command name and recognized selectors. Support `--profile <slug>` as `preset_slug`, `--build <slug>` as `package_slug` (`--package` is a compatibility alias), and `--repo` as an explicit request for bounded repository context. Profile and Build are mutually exclusive. Preserve the same validated selectors on every round. Ignore depth digits: every optimization uses `workflow_tier: "full"`.
 

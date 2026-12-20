@@ -1,0 +1,51 @@
+name: promptworkshop
+version: 0.5.7
+description: >-
+  PromptWorkshop for Hermes — hardens rough chat messages into structured prompts
+  before they reach your agent. Modes: off / always / smart. Pairs with the
+  hosted /api/v1/route endpoint on promptworkshop.io — your message text never
+  leaves your control without your consent.
+author: PromptWorkshop
+kind: backend
+
+# Tools surfaced to the agent's LLM. The `promptworkshop_route` tool lets the
+# user ask the agent to harden a specific block of text on demand (separate
+# from the auto-rewrite hooks). See plugin/tools.py.
+provides_tools:
+  - promptworkshop_route
+
+# Event hooks the plugin registers at startup. The interesting one is
+# pre_gateway_dispatch — that's where always/smart mode rewrites every
+# incoming message before the agent runtime sees it. See plugin/hooks.py.
+hooks:
+  - pre_gateway_dispatch
+provides_hooks:
+  - pre_gateway_dispatch
+
+# Required environment variables. `password: true` flags this as sensitive
+# input so Hermes' onboarding CLI prompts via a no-echo stdin read instead
+# of dropping the key into shell history. The brief in this PR originally
+# said `secret: true` but the canonical field per the bundled-plugin
+# examples (plugins/platforms/line/plugin.yaml) is `password: true`.
+requires_env:
+  - name: PROMPTWORKSHOP_API_KEY
+    description: >-
+      PromptWorkshop Personal Access Token (pb_...). Create one at
+      https://www.promptworkshop.io/settings/api. Used as the Bearer token for
+      every call to /api/v1/route. Never logged or echoed.
+    prompt: 'PromptWorkshop API key'
+    url: 'https://www.promptworkshop.io/settings/api'
+    password: true
+
+# Optional environment variables. Set these to point at a staging deploy
+# or to tune timeouts without editing config.yaml. Defaults baked into
+# plugin/config.py work for production.
+optional_env:
+  - name: PROMPTWORKSHOP_API_BASE_URL
+    description: 'Override the API base URL. Default: https://www.promptworkshop.io'
+    prompt: 'API base URL'
+    password: false
+  - name: PROMPTWORKSHOP_HERMES_TIMEOUT_S
+    description: 'HTTP timeout for /api/v1/route calls in seconds. Default: 20'
+    prompt: 'Timeout seconds'
+    password: false

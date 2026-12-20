@@ -23,4 +23,4 @@ Return: [format or deliverable].
 Done when: [observable success check].
 ```
 
-Leave out irrelevant lines. `/workshop-status` handles connection diagnostics.
+Leave out irrelevant lines.

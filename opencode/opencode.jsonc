@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-promptworkshop"],
+  "mcp": {
+    "promptworkshop": {
+      "type": "remote",
+      "url": "https://www.promptworkshop.io/api/mcp/v1",
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "promptworkshop",
+  "version": "0.5.7",
+  "description": "Harden coding tasks with PromptWorkshop before implementation",
+  "commands": "commands",
+  "skills": "skills",
+  "mcpServers": {
+    "promptworkshop": {
+      "httpUrl": "https://www.promptworkshop.io/api/mcp/v1",
+      "authProviderType": "dynamic_discovery",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.promptworkshop/promptworkshop",
+  "title": "PromptWorkshop",
+  "description": "Turn rough tasks into scoped, testable prompts with a review step before execution.",
+  "version": "0.5.7",
+  "websiteUrl": "https://www.promptworkshop.io",
+  "icons": [
+    {
+      "url": "https://www.promptworkshop.io/branding/promptworkshop-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcleveland0/promptworkshop-plugins/main/claude-code/assets/promptworkshop.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.promptworkshop.io/api/mcp/v1"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/dcleveland0/promptworkshop-plugins",
+    "source": "github"
+  }
+}

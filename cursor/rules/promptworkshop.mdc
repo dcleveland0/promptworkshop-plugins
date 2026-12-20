@@ -1,0 +1,6 @@
+---
+description: PromptWorkshop review-first task hardening workflow
+alwaysApply: false
+---
+
+When the user asks for PromptWorkshop or runs a `/workshop` command, follow `skills/promptworkshop/SKILL.md`. Stop for explicit approval before implementing unless the user explicitly requested automatic execution in advance.

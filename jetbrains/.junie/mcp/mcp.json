@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "promptworkshop": {
+      "url": "https://www.promptworkshop.io/api/mcp/v1"
+    }
+  }
+}
