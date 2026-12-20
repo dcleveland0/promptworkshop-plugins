@@ -7,14 +7,14 @@
   "websiteUrl": "https://www.promptworkshop.io",
   "icons": [
     {
-      "url": "https://www.promptworkshop.io/branding/promptworkshop-mark.svg",
+      "src": "https://www.promptworkshop.io/branding/promptworkshop-mark.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"
       ]
     },
     {
-      "url": "https://raw.githubusercontent.com/dcleveland0/promptworkshop-plugins/main/claude-code/assets/promptworkshop.png",
+      "src": "https://raw.githubusercontent.com/dcleveland0/promptworkshop-plugins/main/claude-code/assets/promptworkshop.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"

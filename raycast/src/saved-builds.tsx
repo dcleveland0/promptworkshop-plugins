@@ -25,7 +25,7 @@ export default function SavedBuildsCommand() {
           actions={
             <ActionPanel>
               <Action.CopyToClipboard title="Copy Build Slug" content={pkg.slug} />
-              <Action.CopyToClipboard title="Copy /workshop-build Command" content={`/workshop-build ${pkg.slug} -- `} />
+              <Action.CopyToClipboard title="Copy Workshop Build Command" content={`/workshop-build ${pkg.slug} -- `} />
             </ActionPanel>
           }
         />
